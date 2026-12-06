@@ -19,8 +19,8 @@ export const faqs = [
   {
     q: 'What is the difference between hollow-core and solid Seamless posts?',
     qJa: '中空構造とソリッドの Seamless の違いは何ですか？',
-    a: 'Hollow-core posts are lighter to handle and have a built-in channel for running wiring out of sight. Solid laminated posts are solid wood all the way through and come in more sizes (including 4x4) and, for some lines, longer lengths up to 20′. Both have the same finished appearance. Each product page has a Hollow / Solid switch.',
-    aJa: '中空構造の柱は軽くて扱いやすく、配線を見えないように通せる通線チャンネルが内蔵されています。ソリッド集成の柱は芯まで木で、サイズの種類が多く（4x4 を含む）、一部のシリーズでは最長 20′ まであります。仕上がりの見た目はどちらも同じです。各製品ページで中空／ソリッドを切り替えて比較できます。',
+    a: 'Hollow-core posts are lighter to handle and have a built-in channel for running wiring out of sight. Solid laminated posts are solid wood all the way through and come in more sizes (including 4x4). Both have the same finished appearance. Each product page has a Hollow / Solid switch.',
+    aJa: '中空構造の柱は軽くて扱いやすく、配線を見えないように通せる通線チャンネルが内蔵されています。ソリッド集成の柱は芯まで木で、サイズの種類が多くなります（4x4 を含む）。仕上がりの見た目はどちらも同じです。各製品ページで中空／ソリッドを切り替えて比較できます。',
   },
   {
     q: 'Can hollow-core Seamless posts carry structural loads?',
@@ -31,8 +31,8 @@ export const faqs = [
   {
     q: 'What sizes and lengths are available?',
     qJa: 'どのサイズと長さがありますか？',
-    a: 'Hollow-core posts and timbers come in 6x6 and 8x8, typically in 8′ to 12′ lengths (Cedar Timbers also in 6′). Solid laminated posts add 4x4 and other sizes, with some lines up to 20′. Seamless Cedar Boards come in 1x4 to 1x16 in 16′ and 20′ lengths. Each <a href="/products">product page</a> lists its exact sizes, lengths and finishes.',
-    aJa: '中空構造の柱・角材は 6x6 と 8x8 で、長さは主に 8′〜12′ です（Cedar Timbers は 6′ もあります）。ソリッド集成の柱には 4x4 などのサイズがあり、一部のシリーズは最長 20′ です。Seamless Cedar Boards は 1x4〜1x16、長さ 16′ と 20′ です。正確なサイズ・長さ・仕上げは各<a href="/products">製品ページ</a>に記載しています。',
+    a: 'Hollow-core posts and timbers come in 6x6 and 8x8, typically in 8′ to 12′ lengths (Cedar Timbers also in 6′). Solid laminated posts add 4x4 and other sizes, in the same 8′ to 12′ lengths (Cedar Timbers from 6′). Seamless Cedar Boards come in 1x4 to 1x16 in 16′ and 20′ lengths. Each <a href="/products">product page</a> lists its exact sizes, lengths and finishes.',
+    aJa: '中空構造の柱・角材は 6x6 と 8x8 で、長さは主に 8′〜12′ です（Cedar Timbers は 6′ もあります）。ソリッド集成の柱には 4x4 などのサイズがあり、長さは同じく 8′〜12′ です（Cedar Timbers は 6′ から）。Seamless Cedar Boards は 1x4〜1x16、長さ 16′ と 20′ です。正確なサイズ・長さ・仕上げは各<a href="/products">製品ページ</a>に記載しています。',
   },
   {
     q: 'Can I paint or stain Seamless posts?',

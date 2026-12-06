@@ -233,7 +233,7 @@ export const products = {
     finishes: ['S4S', 'Combed', 'Resawn'],
     finishEdges: { 'Combed': 'Chamfered Edge' },
     colors: ['Grey', 'Cedar-Brown'],
-    lengths: '8′, 9′, 10′, 12′, 16′, 20′',
+    lengths: '8′, 9′, 10′, 12′',
     warranty: '15-year limited',
     fiber: 'Northern & Interior British Columbia',
     valueProps: [
@@ -264,10 +264,10 @@ export const products = {
         'Stop wrestling with solid wood timbers — the culls, the callbacks, the lengths nobody buys. Seamless timbers are stocked only in the prime lengths and finishes that actually sell, so every piece leaves your yard with confidence.',
         'Coastal Western Red Cedar engineered from responsibly sourced Canadian fiber. Choose Solid Laminated when the job calls for the characteristics of solid timber — higher strength with premium dimensional stability.',
       ],
-    sizes: ['4x4', '6x6', '8x8'],
+    sizes: ['4x4', '4x6', '6x6', '8x8'],
     finishes: ['S4S', 'Rougher Head', 'Resawn'],
     colors: ['Natural WRC'],
-    lengths: '6′, 8′, 9′, 10′, 12′, 16′, 20′',
+    lengths: '6′, 8′, 9′, 10′, 12′',
     warranty: '25-year limited',
     fiber: 'Coastal British Columbia',
     valueProps: [
@@ -374,7 +374,7 @@ products['seamless-cedar-boards'] = {
     'Seamless engineered cedar boards give you the natural beauty of Western Red Cedar without the headaches. Finger-jointed and edge-glued from tight-knot stock, they stay straight, resist warping and checking, and come in long, clean lengths.',
     'Fewer joints, fewer callbacks, and a board that finishes beautifully every time. Clear grades can be produced on request.',
   ],
-  sizes: ['1x4', '1x6', '1x8', '1x10', '1x16'],
+  sizes: ['1x4', '1x6', '1x8', '1x10', '1x12', '1x16'],
   finishes: ['S4S', 'Rougher Head', 'Resawn'],
   finishEdges: null, // boards don't carry an edge detail
   colors: ['Natural WRC', 'Primed'],
@@ -388,7 +388,7 @@ products['seamless-cedar-boards'] = {
     { label: 'Profiles', labelJa: 'プロファイル', en: 'Boards · Bevel · Channel', ja: 'ボード · ベベル · チャンネル' },
   ],
   profiles: [
-    { name: 'Boards', nameJa: 'ボード', widths: '2-1/2″ to 15-1/4″', note: '1x4 to 1x10, plus 1x16 beam covers', noteJa: '1x4〜1x10、1x16 ビームカバー', image: '/images/products/cedar-boards/profile-boards.jpg' },
+    { name: 'Boards', nameJa: 'ボード', widths: '2-1/2″ to 15-1/4″', note: '1x4 to 1x12, plus 1x16 beam covers', noteJa: '1x4〜1x12、1x16 ビームカバー', image: '/images/products/cedar-boards/profile-boards.jpg' },
     { name: 'Bevel', nameJa: 'ベベル', widths: '3-1/2″ to 9-1/2″', note: 'Bevel siding', noteJa: 'ベベルサイディング', image: '/images/products/cedar-boards/profile-bevel.jpg' },
     { name: 'Channel', nameJa: 'チャンネル', widths: '3-1/2″ to 9-1/2″', note: 'Channel siding', noteJa: 'チャンネルサイディング', image: '/images/products/cedar-boards/profile-channel.jpg' },
   ],
