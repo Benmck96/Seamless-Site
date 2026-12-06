@@ -10,6 +10,8 @@ export interface Props {
   description?: string;
   /** Extra schema.org JSON-LD for this page (e.g. a product page), added after the Organization block. */
   jsonLd?: Record<string, unknown>;
+  /** Picture shown when the page is shared (path under /public). */
+  image?: string;
 }
 
 const {
@@ -17,11 +19,14 @@ const {
   titleJa,
   description = 'Seamless engineered timbers by CureWood. Hollow-core posts and timbers in cedar, treated, cypress, and Douglas-fir. Premium timber aesthetics, responsibly sourced.',
   jsonLd,
+  image: imageProp,
 } = Astro.props;
 
 const siteUrl = (Astro.site?.href ?? 'https://www.curewood.co/').replace(/\/$/, '');
 // No trailing slash (except the homepage), matching the sitemap and site links.
 const canonical = siteUrl + (Astro.url.pathname.replace(/\/+$/, '') || '/');
+const image = imageProp || '/images/hero/hero_1.png';
+const imageUrl = image.startsWith('http') ? image : siteUrl + image;
 
 // Tells search engines and AI assistants who makes Seamless. Same on every page.
 const organization = {
@@ -35,7 +40,14 @@ const organization = {
   email: 'technical@curewood.co',
   telephone: '+1-250-732-0310',
   description: 'Canadian manufacturer of Seamless engineered timbers: hollow-core and solid laminated wood posts, timbers and columns, and finger-jointed cedar boards.',
-  address: { '@type': 'PostalAddress', addressLocality: 'Vancouver', addressRegion: 'BC', addressCountry: 'CA' },
+  // Office / billing address
+  address: { '@type': 'PostalAddress', streetAddress: '1104-1088 Quebec Street', addressLocality: 'Vancouver', addressRegion: 'BC', postalCode: 'V6A 4H2', addressCountry: 'CA' },
+  // Manufacturing plant
+  location: {
+    '@type': 'Place',
+    name: 'CureWood manufacturing plant',
+    address: { '@type': 'PostalAddress', streetAddress: '17702 104th Avenue', addressLocality: 'Surrey', addressRegion: 'BC', addressCountry: 'CA' },
+  },
   brand: { '@type': 'Brand', name: 'Seamless' },
 };
 const schemas = jsonLd ? [organization, { '@context': 'https://schema.org', ...jsonLd }] : [organization];
@@ -53,6 +65,12 @@ const schemas = jsonLd ? [organization, { '@context': 'https://schema.org', ...j
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={imageUrl} />
+    <meta property="og:site_name" content="Seamless by CureWood" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={imageUrl} />
     <link rel="canonical" href={canonical} />
     {schemas.map((s) => <script type="application/ld+json" set:html={JSON.stringify(s)} />)}
     <meta property="og:type" content="website" />
