@@ -85,7 +85,7 @@ const productJsonLd = {
 const metaDescription = `${product.tagline} ${descEn[0] ?? ''}`.trim();
 ---
 
-<Base title={`${product.name} — Seamless™ by CureWood`} titleJa={`${product.name} — Seamless™ by CureWood`} description={metaDescription} jsonLd={productJsonLd}>
+<Base title={`${product.name} — Seamless™ by CureWood`} titleJa={`${product.name} — Seamless™ by CureWood`} description={metaDescription} jsonLd={productJsonLd} image={product.featuredImage}>
   <!-- HERO -->
   {product.fieldImages?.length > 0 ? (
     <section class="relative overflow-hidden" style="min-height: 600px;">

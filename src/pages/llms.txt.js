@@ -31,7 +31,7 @@ export function GET({ site }) {
 > Seamless is a line of engineered wood posts, timbers, columns and boards made by CureWood Engineered Building Products in British Columbia, Canada. Hollow-core and solid laminated posts and timbers in Western Red Cedar, SPF, pressure-treated, cypress and Douglas-fir — an alternative to solid sawn timbers and site-wrapped porch columns that stays straight, checks less and ships in one finished piece.
 
 Key facts:
-- Manufacturer: CureWood Engineered Building Products, British Columbia, Canada. All fiber is responsibly sourced Canadian wood.
+- Manufacturer: CureWood Engineered Building Products. Plant: Surrey, British Columbia, Canada; office: Vancouver, BC. All fiber is responsibly sourced Canadian wood.
 - Products: hollow-core posts and timbers (6x6, 8x8), solid laminated posts and timbers, and finger-jointed edge-glued cedar boards and siding.
 - Uses: porch posts and columns, exterior timbers, beam wraps, fascia, trim and siding.
 - Hollow-core posts have a built-in channel for hidden wiring and work with standard Simpson Strong-Tie post bases and caps.
