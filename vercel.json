@@ -2,6 +2,17 @@
   "buildCommand": "npm run build",
   "redirects": [
     {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "seamless-site.vercel.app"
+        }
+      ],
+      "destination": "https://www.curewood.co/",
+      "permanent": true
+    },
+    {
       "source": "/:path*",
       "has": [
         {
