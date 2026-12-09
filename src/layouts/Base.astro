@@ -74,6 +74,9 @@ const schemas = jsonLd ? [organization, { '@context': 'https://schema.org', ...j
     <link rel="canonical" href={canonical} />
     {schemas.map((s) => <script type="application/ld+json" set:html={JSON.stringify(s)} />)}
     <meta property="og:type" content="website" />
+    <!-- The hide-the-other-language rules also live in the page itself, so if the
+         stylesheet is slow or blocked the visitor sees one language, not both. -->
+    <style is:inline>.i18n-ja{display:none}html[lang="ja"] .i18n-en{display:none}html[lang="ja"] .i18n-ja{display:inline}html[lang="ja"] p.i18n-ja,html[lang="ja"] div.i18n-ja{display:block}</style>
     <!-- Language: ?lang=ja / ?lang=en in the URL wins, then the visitor's last
          choice. Runs before the page paints so there's no flash of English. -->
     <script is:inline>

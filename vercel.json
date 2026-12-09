@@ -22,6 +22,16 @@
       ],
       "destination": "https://www.curewood.co/:path*",
       "permanent": true
+    },
+    {
+      "source": "/warranty",
+      "destination": "/technical",
+      "permanent": true
+    },
+    {
+      "source": "/general-2",
+      "destination": "/products/seamless-cedar-timbers",
+      "permanent": true
     }
   ]
 }
