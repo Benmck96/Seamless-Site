@@ -6,7 +6,6 @@ import ConstructionSwitch from '../../components/ConstructionSwitch.astro';
 import SpecTable from '../../components/SpecTable.astro';
 import T from '../../components/T.astro';
 import { products, productOrder } from '../../data/products.js';
-import { productsJa, optionJa, docLabelJa } from '../../data/products-ja.js';
 
 export function getStaticPaths() {
   return productOrder.map((slug) => ({
@@ -16,8 +15,6 @@ export function getStaticPaths() {
 }
 
 const { product } = Astro.props;
-const ja = productsJa[product.slug] ?? {};
-const opt = (v) => optionJa[v] ?? v;
 
 // Build the cross-sell list — the other species in the same construction
 // (the Hollow/Solid twin is already one click away via the switch)
@@ -31,28 +28,26 @@ const isTimberLite = product.slug === 'timber-lite-doug-fir';
 const twin = product.pair ? products[product.pair] : null;
 const versions = !twin ? [] : product.construction === 'Hollow' ? [product, twin] : [twin, product];
 
-// Description can be one paragraph or a list of lines, in either language.
+// Description can be one paragraph or a list of lines.
 const descEn = Array.isArray(product.description) ? product.description : [product.description];
 
 // Spec table rows. Optional rows (moisture, warranty, fiber, hardware, extras)
 // drop out when a product doesn't list them.
 const specRows = [
-  { label: 'Sizes', labelJa: 'サイズ', en: product.sizes.map((s) => s.replace('x', '×')).join(' · ') },
-  { label: 'Lengths', labelJa: '長さ', en: product.lengths },
-  { label: 'Finishes', labelJa: '仕上げ', en: product.finishes.join(' · '), ja: product.finishes.map(opt).join(' · ') },
-  { label: 'Colors', labelJa: 'カラー', en: product.colors.join(' · '), ja: product.colors.map(opt).join(' · ') },
-  { label: 'Species', labelJa: '樹種', en: product.species, ja: ja.species },
-  { label: 'Fiber source', labelJa: '原木の産地', en: product.fiber, ja: ja.fiber },
-  ...(product.moisture ? [{ label: 'Moisture', labelJa: '含水率', en: product.moisture, ja: ja.moisture }] : []),
+  { label: 'Sizes', en: product.sizes.map((s) => s.replace('x', '×')).join(' · ') },
+  { label: 'Lengths', en: product.lengths },
+  { label: 'Finishes', en: product.finishes.join(' · ') },
+  { label: 'Colors', en: product.colors.join(' · ') },
+  { label: 'Species', en: product.species },
+  { label: 'Fiber source', en: product.fiber },
+  ...(product.moisture ? [{ label: 'Moisture', en: product.moisture }] : []),
   ...(product.extraSpecs ?? []),
-  { label: 'Warranty', labelJa: '保証', en: product.warranty, ja: ja.warranty },
-  ...(product.hardware === null ? [] : [{ label: 'Hardware', labelJa: '金物', en: 'Simpson Strong-Tie compatible', ja: 'シンプソン・ストロングタイ対応' }]),
+  { label: 'Warranty', en: product.warranty },
+  ...(product.hardware === null ? [] : [{ label: 'Hardware', en: 'Simpson Strong-Tie compatible' }]),
 ].filter((row) => row.en);
-const fieldLabel = product.fieldLabel ?? { en: 'Installed · Residential', ja: '施工例 · 住宅' };
+const fieldLabel = product.fieldLabel ?? { en: 'Installed · Residential' };
 // Documents row: one column per document (up to 4) on wide screens
 const docCols = ['lg:grid-cols-1', 'lg:grid-cols-2', 'lg:grid-cols-3', 'lg:grid-cols-4'][Math.max(1, Math.min(product.documents.length, 4)) - 1];
-const descJa = ja.description ? (Array.isArray(ja.description) ? ja.description : [ja.description]) : [];
-const treatJa = ja.treatmentDetails ?? {};
 
 // schema.org data for search engines and AI assistants.
 // Deliberately NOT '@type': 'Product': Google treats Product markup as a shop
@@ -85,14 +80,13 @@ const productJsonLd = {
 const metaDescription = `${product.tagline} ${descEn[0] ?? ''}`.trim();
 ---
 
-<Base title={`${product.name} — Seamless™ by CureWood`} titleJa={`${product.name} — Seamless™ by CureWood`} description={metaDescription} jsonLd={productJsonLd} image={product.featuredImage}>
+<Base title={`${product.name} — Seamless™ by CureWood`} description={metaDescription} jsonLd={productJsonLd} image={product.featuredImage}>
   <!-- HERO -->
   {product.fieldImages?.length > 0 ? (
     <section class="relative overflow-hidden" style="min-height: 600px;">
       <img
         src={product.fieldImages[0]}
         alt={`${product.name} installed`}
-        data-ja-alt={`${product.name} 施工例`}
         class="absolute inset-0 w-full h-full object-cover object-center"
       />
       {/* Lux gradient: warm bone from left, fades out before centre */}
@@ -104,31 +98,31 @@ const metaDescription = `${product.tagline} ${descEn[0] ?? ''}`.trim();
       <div class="relative z-10 max-w-7xl mx-auto px-6 pt-12 pb-28">
         <div class="flex flex-wrap items-center justify-between gap-4 mb-8">
           <a href="/products" class="eyebrow hover:text-cedar transition-colors inline-flex items-center gap-2">
-            <T en="← All products" ja="← 製品一覧" />
+            <T en="← All products" />
           </a>
           <ConstructionSwitch current={product.slug} versions={versions} />
         </div>
         <div class="flex items-center gap-2 mb-4">
           <span class={`w-1.5 h-1.5 rounded-full ${isTimberLite ? 'bg-ink' : 'bg-cedar'}`}></span>
           <span class="eyebrow">
-            {isTimberLite ? <T en="Sibling line" ja="姉妹ライン" /> : <T en="Seamless family" ja="Seamless ファミリー" />} · <T en={product.species} ja={ja.species} />
+            {isTimberLite ? <T en="Sibling line" /> : <T en="Seamless family" />} · <T en={product.species} />
           </span>
         </div>
         <h1 class="text-5xl md:text-7xl font-medium leading-[0.95] tracking-tightest">
-          <T en={product.headline} ja={ja.headline} />
+          <T en={product.headline} />
         </h1>
         <h1 class={`text-5xl md:text-7xl font-medium leading-[0.95] tracking-tightest italic mb-6 ${isTimberLite ? 'text-ink' : 'text-cedar'}`}>
-          <T en={product.headlineAccent} ja={ja.headlineAccent} />
+          <T en={product.headlineAccent} />
         </h1>
         {descEn.map((line, i) => (
-          <p class="text-lg md:text-xl text-smoke leading-snug max-w-lg mb-2 last:mb-0"><T en={line} ja={descJa[i]} /></p>
+          <p class="text-lg md:text-xl text-smoke leading-snug max-w-lg mb-2 last:mb-0"><T en={line} /></p>
         ))}
       </div>
       {/* Label pinned to bottom-left */}
       <div class="absolute bottom-0 left-0 right-0 max-w-7xl mx-auto px-6 pb-8">
         <div class="flex items-center gap-2">
           <span class="w-1.5 h-1.5 rounded-full bg-cedar flex-shrink-0"></span>
-          <span class="eyebrow text-ash"><T en={fieldLabel.en} ja={fieldLabel.ja} /></span>
+          <span class="eyebrow text-ash"><T en={fieldLabel.en} /></span>
         </div>
       </div>
     </section>
@@ -136,24 +130,24 @@ const metaDescription = `${product.tagline} ${descEn[0] ?? ''}`.trim();
     <section class="max-w-7xl mx-auto px-6 pt-12 pb-16">
       <div class="flex flex-wrap items-center justify-between gap-4 mb-8">
         <a href="/products" class="eyebrow hover:text-cedar transition-colors inline-flex items-center gap-2">
-          <T en="← All products" ja="← 製品一覧" />
+          <T en="← All products" />
         </a>
         <ConstructionSwitch current={product.slug} versions={versions} />
       </div>
       <div class="flex items-center gap-2 mb-4">
         <span class={`w-1.5 h-1.5 rounded-full ${isTimberLite ? 'bg-ink' : 'bg-cedar'}`}></span>
         <span class="eyebrow">
-          {isTimberLite ? <T en="Sibling line" ja="姉妹ライン" /> : <T en="Seamless family" ja="Seamless ファミリー" />} · <T en={product.species} ja={ja.species} />
+          {isTimberLite ? <T en="Sibling line" /> : <T en="Seamless family" />} · <T en={product.species} />
         </span>
       </div>
       <h1 class="text-5xl md:text-7xl font-medium leading-[0.95] tracking-tightest">
-        <T en={product.headline} ja={ja.headline} />
+        <T en={product.headline} />
       </h1>
       <h1 class={`text-5xl md:text-7xl font-medium leading-[0.95] tracking-tightest italic mb-6 ${isTimberLite ? 'text-ink' : 'text-cedar'}`}>
-        <T en={product.headlineAccent} ja={ja.headlineAccent} />
+        <T en={product.headlineAccent} />
       </h1>
       {descEn.map((line, i) => (
-        <p class="text-lg md:text-xl text-smoke leading-snug max-w-2xl mb-2 last:mb-0"><T en={line} ja={descJa[i]} /></p>
+        <p class="text-lg md:text-xl text-smoke leading-snug max-w-2xl mb-2 last:mb-0"><T en={line} /></p>
       ))}
     </section>
   )}
@@ -161,9 +155,9 @@ const metaDescription = `${product.tagline} ${descEn[0] ?? ''}`.trim();
   <!-- CONFIGURATOR — boards show their profiles here instead -->
   {product.profiles ? (
     <section class="max-w-7xl mx-auto px-6 py-20 border-t border-line">
-      <div class="eyebrow mb-4"><T en="Profiles" ja="プロファイル" /></div>
+      <div class="eyebrow mb-4"><T en="Profiles" /></div>
       <h2 class="text-3xl md:text-4xl font-medium tracking-tighter-2 mb-12">
-        <T en="Pick your profile." ja="プロファイルを選ぶ。" />
+        <T en="Pick your profile." />
       </h2>
       <div class="grid md:grid-cols-3 gap-6">
         {product.profiles.map((pr) => (
@@ -173,10 +167,10 @@ const metaDescription = `${product.tagline} ${descEn[0] ?? ''}`.trim();
             </div>
             <div class="p-6 border-t border-line">
               <div class="flex justify-between items-baseline gap-4 mb-2">
-                <div class="text-xl font-medium tracking-tighter-2"><T en={pr.name} ja={pr.nameJa} /></div>
+                <div class="text-xl font-medium tracking-tighter-2"><T en={pr.name} /></div>
                 <div class="text-sm text-smoke">{pr.widths}</div>
               </div>
-              <p class="text-sm text-smoke"><T en={pr.note} ja={pr.noteJa} /></p>
+              <p class="text-sm text-smoke"><T en={pr.note} /></p>
             </div>
           </div>
         ))}
@@ -190,17 +184,17 @@ const metaDescription = `${product.tagline} ${descEn[0] ?? ''}`.trim();
 
   <!-- WHY THIS LINE -->
   <section class="max-w-7xl mx-auto px-6 py-20 border-t border-line">
-    <div class="eyebrow mb-4"><T en={`Why ${product.name}`} ja={`${product.name} を選ぶ理由`} /></div>
+    <div class="eyebrow mb-4"><T en={`Why ${product.name}`} /></div>
     <h2 class="text-3xl md:text-4xl font-medium tracking-tighter-2 max-w-2xl mb-12">
-      <T en={product.tagline} ja={ja.tagline} />
+      <T en={product.tagline} />
     </h2>
     <div class="grid md:grid-cols-2 gap-x-12 gap-y-8">
       {product.valueProps.map((vp, i) => (
         <div class="border-t border-line pt-4">
           <div class={`text-sm font-medium mb-2 ${isTimberLite ? 'text-ink' : 'text-cedar'}`}>
-            {String(i + 1).padStart(2, '0')} / <T en={vp.title} ja={ja.valueProps?.[i]?.title} />
+            {String(i + 1).padStart(2, '0')} / <T en={vp.title} />
           </div>
-          <p class="text-smoke leading-relaxed"><T en={vp.body} ja={ja.valueProps?.[i]?.body} /></p>
+          <p class="text-smoke leading-relaxed"><T en={vp.body} /></p>
         </div>
       ))}
     </div>
@@ -209,34 +203,34 @@ const metaDescription = `${product.tagline} ${descEn[0] ?? ''}`.trim();
   <!-- TREATMENT DETAILS (treated products only) -->
   {product.treatmentDetails && (
     <section class="max-w-7xl mx-auto px-6 py-20 border-t border-line">
-      <div class="eyebrow mb-4"><T en="Treatment" ja="防腐処理" /></div>
+      <div class="eyebrow mb-4"><T en="Treatment" /></div>
       <h2 class="text-3xl md:text-4xl font-medium tracking-tighter-2 mb-12">
-        <T en="What's in the wood." ja="木材に含まれているもの。" />
+        <T en="What's in the wood." />
       </h2>
       <div class="border-t border-ink">
         <div class="grid md:grid-cols-2 gap-10 md:gap-16 items-start pt-6">
 
           <!-- Left: body + uses -->
           <div>
-            <p class="text-smoke leading-relaxed mb-6"><T en={product.treatmentDetails.body} ja={treatJa.body} /></p>
-            <p class="text-smoke leading-relaxed"><T en={product.treatmentDetails.uses} ja={treatJa.uses} /></p>
+            <p class="text-smoke leading-relaxed mb-6"><T en={product.treatmentDetails.body} /></p>
+            <p class="text-smoke leading-relaxed"><T en={product.treatmentDetails.uses} /></p>
           </div>
 
           <!-- Right: type/color rows + applications -->
           <div>
             <div class="flex justify-between border-b border-line pb-4 mb-4">
-              <span class="eyebrow text-ash"><T en="Treatment type" ja="処理の種類" /></span>
-              <span class="text-sm font-medium"><T en={product.treatmentDetails.type} ja={treatJa.type} /></span>
+              <span class="eyebrow text-ash"><T en="Treatment type" /></span>
+              <span class="text-sm font-medium"><T en={product.treatmentDetails.type} /></span>
             </div>
             <div class="flex justify-between border-b border-line pb-4 mb-8">
-              <span class="eyebrow text-ash"><T en="Color additive" ja="着色剤" /></span>
-              <span class="text-sm font-medium"><T en={product.treatmentDetails.color} ja={treatJa.color} /></span>
+              <span class="eyebrow text-ash"><T en="Color additive" /></span>
+              <span class="text-sm font-medium"><T en={product.treatmentDetails.color} /></span>
             </div>
-            <div class="eyebrow text-ash mb-5"><T en="Common applications" ja="主な用途" /></div>
+            <div class="eyebrow text-ash mb-5"><T en="Common applications" /></div>
             {product.treatmentDetails.applications.map((app, i) => (
               <div class="flex items-center gap-3 border-b border-line py-4">
                 <span class="w-1.5 h-1.5 rounded-full bg-cedar flex-shrink-0"></span>
-                <span class="text-sm"><T en={app} ja={treatJa.applications?.[i]} /></span>
+                <span class="text-sm"><T en={app} /></span>
               </div>
             ))}
           </div>
@@ -247,21 +241,21 @@ const metaDescription = `${product.tagline} ${descEn[0] ?? ''}`.trim();
   )}
 
   <!-- SPEC TABLE (boards show it higher up, after the profiles) -->
-  {!product.profiles && <SpecTable rows={specRows} note={product.finishNote ? { en: product.finishNote, ja: ja.finishNote } : undefined} />}
+  {!product.profiles && <SpecTable rows={specRows} note={product.finishNote ? { en: product.finishNote } : undefined} />}
 
   <!-- DOCUMENTS -->
   {product.documents.length > 0 && (
   <section class="max-w-7xl mx-auto px-6 py-20 border-t border-line">
-    <div class="eyebrow mb-4"><T en="Documents" ja="資料" /></div>
+    <div class="eyebrow mb-4"><T en="Documents" /></div>
     <h2 class="text-3xl md:text-4xl font-medium tracking-tighter-2 mb-8">
-      <T en="Everything you need to spec it." ja="仕様決定に必要な資料をすべて。" />
+      <T en="Everything you need to spec it." />
     </h2>
     <div class={`grid md:grid-cols-2 ${docCols} gap-4`}>
       {product.documents.map((doc) => (
         <a href={doc.href} target="_blank" rel="noopener" class="block border border-line p-6 hover:border-ink transition-colors group">
-          <div class="eyebrow mb-2"><T en="PDF" ja="PDF（英語）" /></div>
+          <div class="eyebrow mb-2"><T en="PDF" /></div>
           <div class="text-lg font-medium group-hover:text-cedar transition-colors">
-            <T en={doc.label} ja={docLabelJa[doc.label]} /> →
+            <T en={doc.label} /> →
           </div>
         </a>
       ))}
@@ -275,14 +269,14 @@ const metaDescription = `${product.tagline} ${descEn[0] ?? ''}`.trim();
   <!-- CTA -->
   <section class="max-w-7xl mx-auto px-6 py-20 border-t border-line">
     <h2 class="text-4xl md:text-5xl font-medium tracking-tighter-2 mb-4">
-      <T en='Spec it. Sample it. <span class="italic text-cedar">Ship it.</span>' ja='指定して、試して、<span class="italic text-cedar">出荷する。</span>' />
+      <T en='Spec it. Sample it. <span class="italic text-cedar">Ship it.</span>' />
     </h2>
     <p class="text-lg text-smoke max-w-xl mb-8">
-      <T en="Talk to our team about pricing, lead times, samples, or technical questions. We answer the phone." ja="価格、リードタイム、サンプル、技術的なご質問は、当社チームまでお気軽にご相談ください。お電話にもきちんと対応します。" />
+      <T en="Talk to our team about pricing, lead times, samples, or technical questions. We answer the phone." />
     </p>
     <div class="flex flex-wrap gap-3">
-      <a href="/contact" class="btn-primary"><T en="Talk to sales →" ja="営業担当に相談する →" /></a>
-      <a href="/contact" class="btn-secondary"><T en="Request samples" ja="サンプルを依頼する" /></a>
+      <a href="/contact" class="btn-primary"><T en="Talk to sales →" /></a>
+      <a href="/contact" class="btn-secondary"><T en="Request samples" /></a>
     </div>
   </section>
 </Base>

@@ -3,7 +3,6 @@ import fs from 'node:fs';
 import path from 'node:path';
 import T from './T.astro';
 import { products } from '../data/products.js';
-import { productsJa, optionJa } from '../data/products-ja.js';
 
 export interface Props {
   product: {
@@ -23,9 +22,6 @@ export interface Props {
 const { product } = Astro.props;
 const showColors = true;
 const colorLabel = product.colors.length > 1 ? 'Color' : 'Species';
-const colorLabelJa = product.colors.length > 1 ? 'カラー' : '樹種';
-const opt = (v: string) => optionJa[v] ?? v;
-const warrantyJa = productsJa[product.slug]?.warranty;
 const isTimberLite = product.slug === 'timber-lite-doug-fir';
 const accentClass = isTimberLite ? 'text-ink' : 'text-cedar';
 const accentBg = isTimberLite ? 'bg-ink' : 'bg-cedar';
@@ -59,16 +55,15 @@ const photoSets = [
 
 <section class="bg-ink text-bone py-20">
   <div class="max-w-7xl mx-auto px-6">
-    <div class="eyebrow text-ash mb-2"><T en="Configure" ja="仕様を選ぶ" /></div>
+    <div class="eyebrow text-ash mb-2"><T en="Configure" /></div>
     <h2 class="text-3xl md:text-4xl font-medium tracking-tighter-2 mb-10">
-      <T en="Pick your spec." ja="仕様をお選びください。" />
+      <T en="Pick your spec." />
     </h2>
 
     <div
       id="product-config-data"
       class="hidden"
       data-photo-sets={JSON.stringify(photoSets)}
-      data-edge-ja={JSON.stringify(Object.fromEntries(Object.values(FINISH_EDGE).map((e) => [e, opt(e)])))}
       data-finish-edges={JSON.stringify(FINISH_EDGE)}
       data-sizes={JSON.stringify(product.sizes)}
       data-finishes={JSON.stringify(product.finishes)}
@@ -82,7 +77,7 @@ const photoSets = [
         <div id="photo-container" class="relative overflow-hidden bg-[#ede9e2]" style="aspect-ratio: 1 / 1;">
           {/* Placeholder — visible until a photo loads */}
           <div id="photo-placeholder" class="absolute inset-0 flex items-center justify-center">
-            <span class="text-[#a89f93] text-[10px] eyebrow tracking-widest"><T en="Photo coming soon" ja="写真は近日公開" /></span>
+            <span class="text-[#a89f93] text-[10px] eyebrow tracking-widest"><T en="Photo coming soon" /></span>
           </div>
 
           {/* Photo — crossfades on selection change, cycles through numbered shots */}
@@ -107,7 +102,7 @@ const photoSets = [
         {/* Toggles */}
         <div class="space-y-6">
           <div>
-            <div class="eyebrow text-ash mb-3"><T en="Size" ja="サイズ" /></div>
+            <div class="eyebrow text-ash mb-3"><T en="Size" /></div>
             <div class="flex flex-wrap gap-2" data-config-group="size">
               {product.sizes.map((size, i) => (
                 <button
@@ -122,7 +117,7 @@ const photoSets = [
           </div>
 
           <div>
-            <div class="eyebrow text-ash mb-3"><T en="Finish" ja="仕上げ" /></div>
+            <div class="eyebrow text-ash mb-3"><T en="Finish" /></div>
             <div class="flex flex-wrap gap-2" data-config-group="finish">
               {product.finishes.map((finish, i) => (
                 <button
@@ -130,7 +125,7 @@ const photoSets = [
                   data-config-option={finish}
                   class={`config-btn px-5 py-3 border text-sm font-medium transition-colors ${i === 0 ? 'is-active' : ''}`}
                 >
-                  <T en={finish} ja={opt(finish)} />
+                  <T en={finish} />
                 </button>
               ))}
             </div>
@@ -138,7 +133,7 @@ const photoSets = [
 
           {showColors && (
             <div>
-              <div class="eyebrow text-ash mb-3"><T en={colorLabel} ja={colorLabelJa} /></div>
+              <div class="eyebrow text-ash mb-3"><T en={colorLabel} /></div>
               <div class="flex flex-wrap gap-2" data-config-group="color">
                 {product.colors.map((color, i) => (
                   <button
@@ -146,7 +141,7 @@ const photoSets = [
                     data-config-option={color}
                     class={`config-btn px-5 py-3 border text-sm font-medium transition-colors ${i === 0 ? 'is-active' : ''}`}
                   >
-                    <T en={color} ja={opt(color)} />
+                    <T en={color} />
                   </button>
                 ))}
               </div>
@@ -156,36 +151,36 @@ const photoSets = [
 
         {/* Spec panel — grows to fill remaining height, button pinned to bottom */}
         <div class="border border-smoke p-6 flex flex-col flex-1">
-          <div class="eyebrow text-ash mb-4"><T en="Selected configuration" ja="選択中の仕様" /></div>
+          <div class="eyebrow text-ash mb-4"><T en="Selected configuration" /></div>
           <div class="space-y-3 text-sm mb-6 flex-1">
             <div class="flex justify-between gap-4 border-b border-smoke pb-2">
-              <span class="text-ash"><T en="Size" ja="サイズ" /></span>
+              <span class="text-ash"><T en="Size" /></span>
               <span class="font-medium text-right" data-config-display="size">{product.sizes[0].replace('x', '×')}</span>
             </div>
             <div class="flex justify-between gap-4 border-b border-smoke pb-2">
-              <span class="text-ash"><T en="Finish" ja="仕上げ" /></span>
-              <span class="font-medium text-right" data-config-display="finish"><T en={product.finishes[0]} ja={opt(product.finishes[0])} /></span>
+              <span class="text-ash"><T en="Finish" /></span>
+              <span class="font-medium text-right" data-config-display="finish"><T en={product.finishes[0]} /></span>
             </div>
             {initialEdgeDetail && (
               <div class="flex justify-between gap-4 border-b border-smoke pb-2">
-                <span class="text-ash"><T en="Edge Detail" ja="エッジ形状" /></span>
-                <span class="font-medium text-right" data-config-display="edge-detail"><T en={initialEdgeDetail} ja={opt(initialEdgeDetail)} /></span>
+                <span class="text-ash"><T en="Edge Detail" /></span>
+                <span class="font-medium text-right" data-config-display="edge-detail"><T en={initialEdgeDetail} /></span>
               </div>
             )}
             {showColors && (
               <div class="flex justify-between gap-4 border-b border-smoke pb-2">
-                <span class="text-ash"><T en={colorLabel} ja={colorLabelJa} /></span>
-                <span class="font-medium text-right" data-config-display="color"><T en={product.colors[0]} ja={opt(product.colors[0])} /></span>
+                <span class="text-ash"><T en={colorLabel} /></span>
+                <span class="font-medium text-right" data-config-display="color"><T en={product.colors[0]} /></span>
               </div>
             )}
             <div class={`flex justify-between gap-4${product.warranty ? ' border-b border-smoke pb-2' : ''}`}>
-              <span class="text-ash"><T en="Lengths" ja="長さ" /></span>
+              <span class="text-ash"><T en="Lengths" /></span>
               <span class="font-medium text-right">{product.lengths}</span>
             </div>
             {product.warranty && (
               <div class="flex justify-between gap-4">
-                <span class="text-ash"><T en="Warranty" ja="保証" /></span>
-                <span class={`font-medium text-right ${accentClass}`}><T en={product.warranty} ja={warrantyJa} /></span>
+                <span class="text-ash"><T en="Warranty" /></span>
+                <span class={`font-medium text-right ${accentClass}`}><T en={product.warranty} /></span>
               </div>
             )}
           </div>
@@ -193,7 +188,7 @@ const photoSets = [
             href="/contact"
             class={`mt-auto block ${accentBg} text-bone text-center py-3 text-sm font-medium hover:opacity-85 transition-opacity`}
           >
-            <T en="Request this spec →" ja="この仕様で問い合わせる →" />
+            <T en="Request this spec →" />
           </a>
         </div>
 
@@ -246,7 +241,6 @@ const photoSets = [
   const allSizes         = JSON.parse(configData?.dataset.sizes    ?? '[]') as string[];
   const allFinishes      = JSON.parse(configData?.dataset.finishes ?? '[]') as string[];
   const allColors        = JSON.parse(configData?.dataset.colors   ?? '[]') as string[];
-  const EDGE_JA          = JSON.parse(configData?.dataset.edgeJa   ?? '{}') as Record<string, string>;
   const photoImg         = document.getElementById('product-photo')      as HTMLImageElement | null;
   const photoPlaceholder = document.getElementById('photo-placeholder')  as HTMLElement | null;
   const dotsEl           = document.getElementById('photo-dots')         as HTMLElement | null;
@@ -427,7 +421,6 @@ const photoSets = [
 
         const value = (btn as HTMLButtonElement).dataset.configOption ?? '';
         selections[groupName] = value;
-        // Button holds both languages (see T.astro) — copy it across as-is
         if (display) display.innerHTML = btn.innerHTML;
 
         // Update edge detail label when finish changes
@@ -435,16 +428,7 @@ const photoSets = [
           const edgeDisplay = document.querySelector('[data-config-display="edge-detail"]') as HTMLElement | null;
           if (edgeDisplay) {
             const en = FINISH_EDGE_DETAIL[value] ?? '';
-            const ja = EDGE_JA[en] ?? en;
-            edgeDisplay.innerHTML = '';
-            const enSpan = document.createElement('span');
-            enSpan.className = 'i18n-en';
-            enSpan.textContent = en;
-            const jaSpan = document.createElement('span');
-            jaSpan.className = 'i18n-ja';
-            jaSpan.lang = 'ja';
-            jaSpan.textContent = ja;
-            edgeDisplay.append(enSpan, jaSpan);
+            edgeDisplay.textContent = en;
             (edgeDisplay.parentElement as HTMLElement).style.display = en ? '' : 'none';
           }
         }

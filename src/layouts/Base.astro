@@ -6,7 +6,6 @@ import Analytics from '@vercel/analytics/astro';
 
 export interface Props {
   title: string;
-  titleJa?: string;
   description?: string;
   /** Extra schema.org JSON-LD for this page (e.g. a product page), added after the Organization block. */
   jsonLd?: Record<string, unknown>;
@@ -16,7 +15,6 @@ export interface Props {
 
 const {
   title,
-  titleJa,
   description = 'Seamless engineered timbers by CureWood. Hollow-core posts and timbers in cedar, treated, cypress, and Douglas-fir. Premium timber aesthetics, responsibly sourced.',
   jsonLd,
   image: imageProp,
@@ -60,7 +58,7 @@ const schemas = jsonLd ? [organization, { '@context': 'https://schema.org', ...j
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="generator" content={Astro.generator} />
-    <title data-title-en={title} data-title-ja={titleJa ?? title}>{title}</title>
+    <title>{title}</title>
     <meta name="description" content={description} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
@@ -74,22 +72,6 @@ const schemas = jsonLd ? [organization, { '@context': 'https://schema.org', ...j
     <link rel="canonical" href={canonical} />
     {schemas.map((s) => <script type="application/ld+json" set:html={JSON.stringify(s)} />)}
     <meta property="og:type" content="website" />
-    <!-- The hide-the-other-language rules also live in the page itself, so if the
-         stylesheet is slow or blocked the visitor sees one language, not both. -->
-    <style is:inline>.i18n-ja{display:none}html[lang="ja"] .i18n-en{display:none}html[lang="ja"] .i18n-ja{display:inline}html[lang="ja"] p.i18n-ja,html[lang="ja"] div.i18n-ja{display:block}</style>
-    <!-- Language: ?lang=ja / ?lang=en in the URL wins, then the visitor's last
-         choice. Runs before the page paints so there's no flash of English. -->
-    <script is:inline>
-      (function () {
-        var lang = 'en';
-        try {
-          var q = new URLSearchParams(location.search).get('lang');
-          if (q === 'ja' || q === 'en') localStorage.setItem('lang', q);
-          lang = localStorage.getItem('lang') === 'ja' ? 'ja' : 'en';
-        } catch (e) {}
-        document.documentElement.lang = lang;
-      })();
-    </script>
   </head>
   <body class="bg-bone text-ink">
     <Header />
@@ -98,35 +80,5 @@ const schemas = jsonLd ? [organization, { '@context': 'https://schema.org', ...j
     </main>
     <Footer />
     <Analytics />
-    <script is:inline>
-      // Swaps the bits CSS can't reach (page title, placeholders, alt text)
-      // and wires up the header toggle. Page scripts that build text in JS
-      // listen for the 'langchange' event.
-      (function () {
-        var root = document.documentElement;
-        function swapAttr(attr, lang) {
-          document.querySelectorAll('[data-ja-' + attr + ']').forEach(function (el) {
-            if (!el.hasAttribute('data-en-' + attr)) el.setAttribute('data-en-' + attr, el.getAttribute(attr) || '');
-            el.setAttribute(attr, el.getAttribute('data-' + lang + '-' + attr));
-          });
-        }
-        function apply(lang) {
-          root.lang = lang;
-          var t = document.querySelector('title');
-          if (t) document.title = t.getAttribute('data-title-' + lang) || document.title;
-          swapAttr('placeholder', lang);
-          swapAttr('alt', lang);
-          document.dispatchEvent(new CustomEvent('langchange', { detail: lang }));
-        }
-        apply(root.lang === 'ja' ? 'ja' : 'en');
-        document.querySelectorAll('[data-lang-toggle]').forEach(function (btn) {
-          btn.addEventListener('click', function () {
-            var next = root.lang === 'ja' ? 'en' : 'ja';
-            try { localStorage.setItem('lang', next); } catch (e) {}
-            apply(next);
-          });
-        });
-      })();
-    </script>
   </body>
 </html>

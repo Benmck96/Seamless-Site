@@ -2,10 +2,10 @@
 import T from './T.astro';
 
 const nav = [
-  { label: 'Products', ja: '製品', href: '/products' },
-  { label: 'Technical', ja: '技術情報', href: '/technical' },
-  { label: 'Sustainability', ja: 'サステナビリティ', href: '/sustainability' },
-  { label: 'Contact', ja: 'お問い合わせ', href: '/contact' },
+  { label: 'Products', href: '/products' },
+  { label: 'Technical', href: '/technical' },
+  { label: 'Sustainability', href: '/sustainability' },
+  { label: 'Contact', href: '/contact' },
 ];
 ---
 
@@ -29,29 +29,16 @@ const nav = [
             href={item.href}
             class="text-sm font-medium text-ink hover:text-cedar transition-colors"
           >
-            <T en={item.label} ja={item.ja} />
+            <T en={item.label} />
           </a>
         ))}
         <a
           href="/substitution"
           class="text-sm font-medium text-cedar bg-cedar/10 px-4 py-2 hover:bg-cedar hover:text-bone transition-colors"
         >
-          <T en="Request Product Substitution" ja="製品代替のご依頼" />
+          <T en="Request Product Substitution" />
         </a>
       </nav>
-      <!-- Language toggle — shows the language you'd switch TO -->
-      <button
-        type="button"
-        data-lang-toggle
-        class="inline-flex items-center gap-1.5 border border-ink px-3 py-1.5 text-sm font-medium text-ink hover:bg-ink hover:text-bone transition-colors"
-        aria-label="Switch language / 言語を切り替える"
-      >
-        <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
-          <circle cx="12" cy="12" r="9" />
-          <path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z" />
-        </svg>
-        <span class="i18n-en" lang="ja">日本語</span><span class="i18n-ja" lang="en">English</span>
-      </button>
     </div>
   </div>
 </header>

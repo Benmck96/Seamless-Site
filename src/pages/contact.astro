@@ -3,11 +3,11 @@ import Base from '../layouts/Base.astro';
 import T from '../components/T.astro';
 ---
 
-<Base title="Contact — Seamless™ by CureWood" titleJa="お問い合わせ — Seamless™ by CureWood">
+<Base title="Contact — Seamless™ by CureWood">
   <section class="max-w-7xl mx-auto px-6 pt-16 pb-24">
-    <div class="eyebrow mb-4"><T en="Contact" ja="お問い合わせ" /></div>
+    <div class="eyebrow mb-4"><T en="Contact" /></div>
     <h1 class="text-5xl md:text-6xl font-medium tracking-tighter-2 max-w-3xl mb-12">
-      <T en='Talk to <span class="italic text-cedar">a human.</span>' ja='<span class="italic text-cedar">担当者</span>が直接お答えします。' />
+      <T en='Talk to <span class="italic text-cedar">a human.</span>' />
     </h1>
 
     <div class="grid md:grid-cols-2 gap-16">
@@ -22,7 +22,7 @@ import T from '../components/T.astro';
         >
           <div class="grid sm:grid-cols-2 gap-5">
             <div>
-              <label class="eyebrow text-ash block mb-2" for="name"><T en="Name" ja="お名前" /></label>
+              <label class="eyebrow text-ash block mb-2" for="name"><T en="Name" /></label>
               <input
                 id="name"
                 type="text"
@@ -30,25 +30,23 @@ import T from '../components/T.astro';
                 required
                 class="w-full border border-line bg-transparent px-4 py-3 text-sm focus:outline-none focus:border-ink transition-colors"
                 placeholder="Jane Smith"
-                data-ja-placeholder="山田 花子"
               />
             </div>
             <div>
-              <label class="eyebrow text-ash block mb-2" for="company"><T en="Company" ja="会社名" /></label>
+              <label class="eyebrow text-ash block mb-2" for="company"><T en="Company" /></label>
               <input
                 id="company"
                 type="text"
                 name="company"
                 class="w-full border border-line bg-transparent px-4 py-3 text-sm focus:outline-none focus:border-ink transition-colors"
                 placeholder="Smith Contracting"
-                data-ja-placeholder="山田工務店"
               />
             </div>
           </div>
 
           <div class="grid sm:grid-cols-2 gap-5">
             <div>
-              <label class="eyebrow text-ash block mb-2" for="email"><T en="Email" ja="メールアドレス" /></label>
+              <label class="eyebrow text-ash block mb-2" for="email"><T en="Email" /></label>
               <input
                 id="email"
                 type="email"
@@ -56,25 +54,23 @@ import T from '../components/T.astro';
                 required
                 class="w-full border border-line bg-transparent px-4 py-3 text-sm focus:outline-none focus:border-ink transition-colors"
                 placeholder="jane@smithcontracting.com"
-                data-ja-placeholder="hanako@example.co.jp"
               />
             </div>
             <div>
-              <label class="eyebrow text-ash block mb-2" for="phone"><T en="Phone" ja="電話番号" /></label>
+              <label class="eyebrow text-ash block mb-2" for="phone"><T en="Phone" /></label>
               <input
                 id="phone"
                 type="tel"
                 name="phone"
                 class="w-full border border-line bg-transparent px-4 py-3 text-sm focus:outline-none focus:border-ink transition-colors"
                 placeholder="+1 (604) 555-0100"
-                data-ja-placeholder="+81 3-1234-5678"
               />
             </div>
           </div>
 
           <div>
             <div>
-              <label class="eyebrow text-ash block mb-2" for="subject"><T en="Subject" ja="件名" /></label>
+              <label class="eyebrow text-ash block mb-2" for="subject"><T en="Subject" /></label>
               <input
                 id="subject"
                 type="text"
@@ -82,13 +78,12 @@ import T from '../components/T.astro';
                 required
                 class="w-full border border-line bg-transparent px-4 py-3 text-sm focus:outline-none focus:border-ink transition-colors"
                 placeholder="Pricing / Samples / Spec help"
-                data-ja-placeholder="価格 / サンプル / 仕様のご相談"
               />
             </div>
           </div>
 
           <div>
-            <label class="eyebrow text-ash block mb-2" for="message"><T en="Message" ja="お問い合わせ内容" /></label>
+            <label class="eyebrow text-ash block mb-2" for="message"><T en="Message" /></label>
             <textarea
               id="message"
               name="message"
@@ -96,7 +91,6 @@ import T from '../components/T.astro';
               rows="6"
               class="w-full border border-line bg-transparent px-4 py-3 text-sm focus:outline-none focus:border-ink transition-colors resize-none"
               placeholder="Tell us about your project…"
-              data-ja-placeholder="プロジェクトについてお聞かせください…"
             ></textarea>
           </div>
 
@@ -106,7 +100,7 @@ import T from '../components/T.astro';
             type="submit"
             class="btn-primary w-full justify-center"
           >
-            <T en="Send message →" ja="送信する →" />
+            <T en="Send message →" />
           </button>
         </form>
       </div>
@@ -114,29 +108,28 @@ import T from '../components/T.astro';
       <!-- Right: contact info -->
       <div class="space-y-10">
         <div>
-          <div class="eyebrow mb-3"><T en="Sales & samples" ja="営業・サンプル" /></div>
+          <div class="eyebrow mb-3"><T en="Sales & samples" /></div>
           <p class="text-smoke leading-relaxed">
             <T
               en="For pricing, samples, lead times, or to spec Seamless into a project — fill out the contact form and we'll get back to you within a few hours."
-              ja="価格、サンプル、リードタイム、またはプロジェクトへの Seamless の採用については、お問い合わせフォームからご連絡ください。数時間以内にご返信します。"
             />
           </p>
         </div>
 
         <div>
-          <div class="eyebrow mb-3"><T en="Phone" ja="電話" /></div>
+          <div class="eyebrow mb-3"><T en="Phone" /></div>
           <a href="tel:+12507320310" class="text-lg hover:text-cedar transition-colors">(250) 732-0310</a>
         </div>
 
         <div>
-          <div class="eyebrow mb-3"><T en="Location" ja="所在地" /></div>
+          <div class="eyebrow mb-3"><T en="Location" /></div>
           <p class="text-smoke leading-relaxed mb-4">
-            <T en="Designed, engineered, and manufactured on the West Coast." ja="北米西海岸で設計・開発・製造しています。" />
+            <T en="Designed, engineered, and manufactured on the West Coast." />
           </p>
           <ul class="space-y-2 text-lg">
-            <li><T en="Plant: 17702 104th Ave, Surrey, BC" ja="工場：ブリティッシュコロンビア州サリー 104th Ave 17702" /></li>
-            <li><T en="Office: 1104-1088 Quebec St, Vancouver, BC" ja="事務所：ブリティッシュコロンビア州バンクーバー Quebec St 1088-1104" /></li>
-            <li><T en="Canada" ja="カナダ" /></li>
+            <li><T en="Plant: 17702 104th Ave, Surrey, BC" /></li>
+            <li><T en="Office: 1104-1088 Quebec St, Vancouver, BC" /></li>
+            <li><T en="Canada" /></li>
           </ul>
         </div>
       </div>
@@ -148,14 +141,11 @@ import T from '../components/T.astro';
 <script>
   const form = document.getElementById('contact-form') as HTMLFormElement;
   const status = document.getElementById('form-status') as HTMLElement;
-  const isJa = () => document.documentElement.lang === 'ja';
 
   form?.addEventListener('submit', async (e) => {
     e.preventDefault();
     const data = new FormData(form);
-    const failMsg = isJa()
-      ? '送信できませんでした。お手数ですが technical@curewood.co まで直接メールでご連絡ください。'
-      : 'Something went wrong. Please email us directly at technical@curewood.co.';
+    const failMsg = 'Something went wrong. Please email us directly at technical@curewood.co.';
 
     try {
       const res = await fetch(form.action, {
@@ -166,9 +156,7 @@ import T from '../components/T.astro';
 
       if (res.ok) {
         form.reset();
-        status.textContent = isJa()
-          ? '送信しました。担当者より折り返しご連絡いたします。'
-          : 'Message sent — we\'ll be in touch shortly.';
+        status.textContent = 'Message sent — we\'ll be in touch shortly.';
         status.className = 'text-sm text-cedar';
         status.classList.remove('hidden');
       } else {
